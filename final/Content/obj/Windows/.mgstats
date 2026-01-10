@@ -1,2 +1,3 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
-"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/ufo.png","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/ufo.xnb","TextureProcessor","Texture2DContent",51396,490085,0,0849983
+"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/astronaut.png","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/astronaut.xnb","TextureProcessor","Texture2DContent",95395,996089,0,1082468
+"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/cow.png","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/cow.xnb","TextureProcessor","Texture2DContent",78224,1000085,0,0230373

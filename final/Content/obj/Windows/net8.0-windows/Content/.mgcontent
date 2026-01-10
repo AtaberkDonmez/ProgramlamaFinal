@@ -5,10 +5,16 @@
   <Config />
   <SourceFiles>
     <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/asteroid.png</File>
+    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/astronaut.png</File>
+    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/cow.png</File>
     <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/Score.spritefont</File>
+    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/space.png</File>
     <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/ufo.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

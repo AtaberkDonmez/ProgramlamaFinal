@@ -28,3 +28,7 @@ c:\Users\erens\Desktop\Create With Code\Final1at\final\obj\Debug\net8.0-windows\
 C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\Score.xnb
 C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\asteroid.xnb
 C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\ufo.xnb
+C:\Users\erens\Desktop\Create With Code\Final1at\final\obj\Debug\net8.0-windows\final.sourcelink.json
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\space.xnb
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\astronaut.xnb
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\cow.xnb
