@@ -14,6 +14,40 @@ public class Game1 : Game
 
     Texture2D backgroundTexture;
 
+    Texture2D advancedTexture, bulletTexture;
+    Texture2D pixel; // UI çizmek için siyah perde
+
+    // Gelişmiş Mod Değişkenleri
+    bool isUpgraded = false;
+
+    bool hasMooBomb = false; // Özellik envanterde mi? (Kullanılmayı bekliyor)
+
+    // Hayalet Modu (Yarı saydam + Ölümsüz)
+    bool isGhost = false;
+    float ghostTimer = 0f;
+
+    // Ekran Sallanma (Screen Shake)
+    float shakeTimer = 0f;
+    Matrix screenTransform = Matrix.Identity;
+    bool isChoosingUpgrade = false; // Seçim ekranı açık mı?
+
+    // --- ÖLÜMSÜZLÜK DEĞİŞKENLERİ ---
+    bool isInvincible = false; // Şu an ölümsüz mü?
+    float invincibilityTimer = 0f; // Ne kadar süre ölümsüz kalacak?
+
+    bool isChoosingCowReward = false; // İnek seçim ekranı
+
+    // Küçülme Özelliği
+    bool isTiny = false;      // Küçüldük mü?
+    float tinyTimer = 0f;
+
+    // Ateş Etme Değişkenleri
+    bool canShoot = false;
+    float shootTimer = 0f;      // 20 saniye sayacı
+    float fireRate = 0.2f;      // Ateş etme hızı
+    float fireCooldown = 0f;
+    List<Vector2> bullets = new List<Vector2>(); // Mermiler
+
     Texture2D cowTexture, astronautTexture;
     List<Collectible> collectibles = new List<Collectible>(); // Yeni listemiz
 
@@ -21,6 +55,8 @@ public class Game1 : Game
     int astronautCount = 0; // Toplanan astronot sayısı
 
     float spawnTimer = 0f;  // Zamanlayıcı
+
+    float scoreTimer = 0f; // Skoru zamana göre arttırmak için
     float asteroidSpawnTimer = 0f;  // Asteroid spawn zamanlayıcısı
     Vector2 playerPosition;
     Vector2 playerVelocity;
@@ -82,6 +118,13 @@ public class Game1 : Game
 
         astronautTexture = Content.Load<Texture2D>("astronaut");
 
+        advancedTexture = Content.Load<Texture2D>("ufoupgrade");   // Gelişmiş gemi resmi
+        bulletTexture = Content.Load<Texture2D>("laserbullet");   // Mermi resmi
+
+        // UI için siyah kutu oluşturuyoruz (Kodla)
+        pixel = new Texture2D(GraphicsDevice, 1, 1);
+        pixel.SetData(new[] { Color.White });
+
 
 
 
@@ -97,6 +140,162 @@ public class Game1 : Game
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
+        // --- 1. İNEK SEÇİM EKRANI (Update'in Başına Ekle) ---
+        if (isChoosingCowReward)
+        {
+            var kstateSelect = Keyboard.GetState();
+            if (kstateSelect.IsKeyDown(Keys.D1) || kstateSelect.IsKeyDown(Keys.NumPad1))
+            {
+                // SEÇENEK 1: KÜÇÜLME (Shrink) - 20 Saniye
+                isTiny = true;
+                tinyTimer = 20f;
+
+                cowCount -= 5; // Bedel
+                isChoosingCowReward = false;
+
+                // Efektler: Ölümsüzlük Ver
+                isInvincible = true;
+                invincibilityTimer = 1.0f;
+            }
+            else if (kstateSelect.IsKeyDown(Keys.D2) || kstateSelect.IsKeyDown(Keys.NumPad2))
+            {
+                // SEÇENEK 2: MOOO BOMBASI (Envantere Ekle)
+                hasMooBomb = true; // <--- Artık Space'e basınca çalışacak
+
+                cowCount -= 5;
+                isChoosingCowReward = false;
+
+                // Seçim anında ufak bir ölümsüzlük (kazayla ölmemek için)
+                isInvincible = true;
+                invincibilityTimer = 1.0f;
+            }
+            return; // Seçim bitene kadar oyun donsun
+        }
+
+        // İnek Sayısı 10 oldu mu? (Diğer seçimler açık değilse aç)
+        if (cowCount >= 5 && !isChoosingCowReward && !isChoosingUpgrade)
+        {
+            isChoosingCowReward = true;
+        }
+
+
+
+
+
+        // ... (Astronot seçim kodu burada devam edebilir) ...
+
+        // 1. SEÇİM EKRANI MANTIĞI (OYUNU DONDURUR VE SEÇİM BEKLER)
+        if (isChoosingUpgrade)
+        {
+            var kstateSelect = Keyboard.GetState();
+            if (kstateSelect.IsKeyDown(Keys.D1) || kstateSelect.IsKeyDown(Keys.NumPad1))
+            {
+                // ATEŞ ETME
+                canShoot = true;
+                shootTimer = 20f;
+                astronautCount -= 5;
+                isChoosingUpgrade = false;
+
+                isInvincible = true;
+                invincibilityTimer = 1.0f;
+            }
+            else if (kstateSelect.IsKeyDown(Keys.D2) || kstateSelect.IsKeyDown(Keys.NumPad2))
+            {
+                // GELİŞMİŞ UFO (KALKAN SİSTEMİ)
+                isUpgraded = true; // <--- İşte sihirli kod bu!
+                astronautCount -= 5;
+                isChoosingUpgrade = false;
+                isInvincible = true;
+                invincibilityTimer = 1.0f;
+            }
+            return; // Seçim yaparken aşağısı çalışmasın
+        }
+
+        // 10 Astronot kontrolü
+        if (astronautCount >= 5 && !isChoosingUpgrade && !canShoot && !isUpgraded)
+        {
+            isChoosingUpgrade = true;
+        }
+
+        // --- MOOO BOMBASI AKTİVASYONU ---
+        if (hasMooBomb && Keyboard.GetState().IsKeyDown(Keys.M))
+        {
+            // 1. Ekranı temizle
+            asteroids.Clear();
+            score += 500; // Temizlik bonusu!
+
+            // 2. Ekranı Salla (0.5 saniye)
+            shakeTimer = 0.5f;
+
+            // 3. Hayalet Moduna Geç (10 saniye)
+            isGhost = true;
+            ghostTimer = 10f;
+
+            // 4. Özelliği Tüket
+            hasMooBomb = false;
+        }
+
+        // --- EFEKTLERİN SÜRELERİ ---
+
+        // Hayalet Süresi
+        if (isGhost)
+        {
+            ghostTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (ghostTimer <= 0) isGhost = false;
+        }
+
+        // Ekran Sallama Matematiği
+        if (shakeTimer > 0)
+        {
+            shakeTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            // Ekranı rastgele sağa sola, yukarı aşağı kaydır (-10 ile +10 piksel arası)
+            float offsetX = (float)(random.NextDouble() * 20 - 10);
+            float offsetY = (float)(random.NextDouble() * 20 - 10);
+            screenTransform = Matrix.CreateTranslation(offsetX, offsetY, 0);
+        }
+        else
+        {
+            screenTransform = Matrix.Identity; // Sallanma bitince ekranı düzelt
+        }
+
+        // --- ATEŞ ETME SİSTEMİ ---
+        if (canShoot)
+        {
+            shootTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (shootTimer <= 0) canShoot = false; // Süre bitti
+
+            fireCooldown -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            // Space tuşuna basınca ateş et
+            if (Keyboard.GetState().IsKeyDown(Keys.Space) && fireCooldown <= 0)
+            {
+                bullets.Add(new Vector2(playerPosition.X + 50, playerPosition.Y + 20));
+                fireCooldown = fireRate;
+            }
+        }
+
+        // --- KÜÇÜLME SÜRESİ ---
+        if (isTiny)
+        {
+            tinyTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (tinyTimer <= 0)
+            {
+                isTiny = false; // Süre bitti, normale dön
+            }
+        }
+
+        // Mermileri Hareket Ettir
+        for (int i = bullets.Count - 1; i >= 0; i--)
+        {
+            Vector2 b = bullets[i];
+            b.X += 10f; // Mermi hızı
+            bullets[i] = b;
+            if (b.X > 850) bullets.RemoveAt(i); // Ekrandan çıkınca sil
+        }
+
+
+
+
+
         // --- RESTART (YENİDEN BAŞLATMA) SİSTEMİ ---
         if (gameOver == true)
         {
@@ -111,15 +310,39 @@ public class Game1 : Game
                 cowCount = 0;       // İnek sayacını sıfırla
                 astronautCount = 0; // Astronot sayacını sıfırla
                 bgPos = 0;          // Arkaplan pozisyonunu sıfırla
-                spawnTimer = 0;     // Spawn zamanlaycısını sıfırla                asteroidSpawnTimer = 0; // Asteroid spawn zamanlayıcısını sıfırla
+                spawnTimer = 0;
+                canShoot = false;
+                isUpgraded = false;
+                isChoosingUpgrade = false;
+                // Spawn zamanlaycısını sıfırla                asteroidSpawnTimer = 0; // Asteroid spawn zamanlayıcısını sıfırla
                 // 3. EKRANDAKİ TÜM EŞYALARI VE ASTEROİDLERİ SİL (ÖNEMLİ!)
                 collectibles.Clear();
                 asteroids.Clear();
+                bullets.Clear();
 
                 // 4. Oyunu Başlat
                 gameOver = false;
             }
             return; // Oyun bittiği için aşağıya inme, burdan dön.
+        }
+
+        scoreTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        if (scoreTimer > 0.1f) // Saniyenin 10'da birinde skor artar
+        {
+            score++;
+            scoreTimer = 0;
+        }
+
+        // Oyun hızlanma çarpanı (Skor arttıkça artar)
+        float difficultyMultiplier = 1f + (score / 1000f);
+
+        if (isInvincible)
+        {
+            invincibilityTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (invincibilityTimer <= 0)
+            {
+                isInvincible = false; // Süre bitti, ölümsüzlük kalktı
+            }
         }
 
         // --- YENİ OYUNCU KONTROLÜ (WASD / OK TUŞLARI) ---
@@ -172,56 +395,63 @@ public class Game1 : Game
         if (playerPosition.Y < 0) { playerPosition.Y = 0; playerVelocity.Y = 0; }
 
         // --- ZORLUK SEVİYESİ (SKORA BAĞLI) ---
-        float difficultyMultiplier = 1f + (score / 10000f); // Skora göre zorluk seviyesi artar
+        // Skora göre zorluk seviyesi artar
 
         // --- ARKAPLAN HAREKETİ (HIZLANDIRILMIŞ) ---
-        float bgSpeed = 3f * difficultyMultiplier; // Hızlanma efekti
+        float bgSpeed = 3f * difficultyMultiplier; // Skor arttıkça hızlanır
         bgPos -= bgSpeed;
         if (bgPos <= -800)
         {
             bgPos = 0;
         }
-        // --- ENGEL (ASTEROID) SPAWN (ÇOK SIK) ---
-        float asteroidSpawnInterval = 0.8f / difficultyMultiplier; // Asteroidler makul sıklıkta spawn olur
+
+        // --- ENGEL (ASTEROID) SPAWN (HIZLANDIRILMIŞ) ---
+        // Skor arttıkça süre kısalır, daha sık gelirler
+        float asteroidSpawnInterval = 0.8f / difficultyMultiplier;
+
         asteroidSpawnTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
-        if (asteroidSpawnTimer > asteroidSpawnInterval && asteroids.Count < 15) // Maksimum 15 asteroid
+        if (asteroidSpawnTimer > asteroidSpawnInterval && asteroids.Count < 15)
         {
             Asteroid newAsteroid = new Asteroid();
-            // Y pozisyonunu sınırlandır - üst/alt kenarlardan kaçmasını engelle
-            int safeY = random.Next(20, 460); // Ekranın tamamına spawn ol
+            int safeY = random.Next(20, 460);
             newAsteroid.Position = new Vector2(800, safeY);
-            float asteroidBaseSpeed = 5f;
-            newAsteroid.Speed = asteroidBaseSpeed * difficultyMultiplier; // Skora göre hızlı spawn
+
+            // Asteroidin hızı da zorlukla artıyor
+            newAsteroid.Speed = 5f * difficultyMultiplier;
+
             asteroids.Add(newAsteroid);
             asteroidSpawnTimer = 0;
         }
 
-        // --- ENGEL (ASTEROID) HAREKETİ (HIZLANDIRILMIŞ) ---
-        float asteroidBaseSpeed2 = 5f;
+        // --- ENGEL (ASTEROID) HAREKETİ ---
         for (int i = asteroids.Count - 1; i >= 0; i--)
         {
             Asteroid ast = asteroids[i];
-            ast.Speed = asteroidBaseSpeed2 * difficultyMultiplier; // Hız her frame güncellensin
+
+            // Hızı her karede güncelle (Oyun hızlandıkça ekrandakiler de hızlansın)
+            ast.Speed = 5f * difficultyMultiplier;
             ast.Position.X -= ast.Speed;
 
-            // Ekrandan çıkan asteroidleri sil
             if (ast.Position.X < -100)
             {
                 asteroids.RemoveAt(i);
             }
         }
 
-        // --- EŞYA (İNEK/ASTRONOT) OLUŞTURMA (SIKLILIĞI AZALTILDI) ---
-        float spawnInterval = 2.5f / difficultyMultiplier; // Daha az sık spawn olur (1.5f -> 2.5f)
+        // --- EŞYA (İNEK/ASTRONOT) OLUŞTURMA (HIZLANDIRILMIŞ) ---
+        // Bunlar da hızlanınca daha sık gelmeye başlar
+        float spawnInterval = 2.5f / difficultyMultiplier;
         spawnTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
-        if (spawnTimer > spawnInterval && collectibles.Count < 20) // Maksimum 20 collectible
+        if (spawnTimer > spawnInterval && collectibles.Count < 20)
         {
             Collectible item = new Collectible();
             item.Type = (random.Next(0, 2) == 0) ? ItemType.Cow : ItemType.Astronaut;
             item.Position = new Vector2(800, random.Next(50, 400));
             item.Rotation = 0f;
-            float collectibleBaseSpeed = random.Next(4, 8);
-            item.Speed = collectibleBaseSpeed * difficultyMultiplier; // Skora göre hızlı oluş
+
+            // Eşyalar da hızlı gelsin
+            item.Speed = random.Next(4, 8) * difficultyMultiplier;
+
             collectibles.Add(item);
             spawnTimer = 0;
         }
@@ -265,29 +495,73 @@ public class Game1 : Game
             }
         }
 
-        // --- OYUN BİTİŞ KONTROLÜ (Asteroit Çarpışması) ---
-        Rectangle killRect = new Rectangle((int)playerPosition.X, (int)playerPosition.Y, (int)(playerTexture.Width * 0.2f), (int)(playerTexture.Height * 0.2f));
-        killRect.Inflate(-15, -15);
+        // --- 3. ÇARPIŞMA SİSTEMİ (Update'in En Altı - GÜNCELLENMİŞ) ---
 
-        bool hitByAsteroid = false;
-        foreach (Asteroid ast in asteroids)
+        // 1. BOYUT HESAPLAMA (ÇAKIŞMA MANTIĞI BURADA)
+        float sizeMultiplier = isTiny ? 0.5f : 1.0f; // Eğer küçülme varsa her şey %50 küçülür
+
+        // Gemi ne durumda? (Gelişmiş mi Normal mi?)
+        Texture2D currentShip = isUpgraded ? advancedTexture : playerTexture;
+
+        // Temel boyutumuz 0.2f idi. 
+        // Eğer küçülme varsa: 0.2f * 0.5f = 0.1f (Çok küçük!)
+        // Eğer yoksa: 0.2f * 1.0f = 0.2f (Normal)
+        float finalShipScale = 0.2f * sizeMultiplier;
+
+        Rectangle shipRect = new Rectangle(
+            (int)playerPosition.X, (int)playerPosition.Y,
+            (int)(currentShip.Width * finalShipScale), (int)(currentShip.Height * finalShipScale));
+
+        // Hitbox'ı biraz daha daraltalım (Kıyak payı)
+        // Küçülünce payı da biraz küçültelim ki yok olmasın
+        int inflateAmount = isTiny ? -10 : -20;
+        shipRect.Inflate(inflateAmount, inflateAmount);
+
+
+        for (int i = asteroids.Count - 1; i >= 0; i--)
         {
+            Asteroid ast = asteroids[i];
             Rectangle obstacleRect = new Rectangle((int)ast.Position.X, (int)ast.Position.Y, (int)(obstacleTexture.Width * 0.4f), (int)(obstacleTexture.Height * 0.4f));
-            obstacleRect.Inflate(-15, -15);
-            if (killRect.Intersects(obstacleRect))
-            {
-                hitByAsteroid = true;
-                break;
-            }
-        }
+            obstacleRect.Inflate(-25, -25);
 
-        if (hitByAsteroid)
-        {
-            gameOver = true;
-        }
-        else
-        {
-            score++; // Hayatta kaldığın her an puan artar
+            // A) MERMİ VURDU MU?
+            bool isHit = false;
+            for (int j = bullets.Count - 1; j >= 0; j--)
+            {
+                // Mermiler de küçülme modundan etkilenir!
+                float bulletScale = 0.2f * sizeMultiplier;
+
+                Rectangle bulletRect = new Rectangle(
+                    (int)bullets[j].X, (int)bullets[j].Y,
+                    (int)(bulletTexture.Width * bulletScale),
+                    (int)(bulletTexture.Height * bulletScale)
+                );
+
+                if (bulletRect.Intersects(obstacleRect))
+                {
+                    asteroids.RemoveAt(i); bullets.RemoveAt(j); score += 50; isHit = true; break;
+                }
+            }
+            if (isHit) continue;
+
+            // B) OYUNCUYA ÇARPTI MI?
+            if (shipRect.Intersects(obstacleRect))
+            {
+                if (isInvincible || isGhost) continue; // Ölümsüzsek geç
+
+                if (isUpgraded)
+                {
+                    // Gelişmiş mod bozulursa 1 sn ölümsüzlük verelim
+                    isUpgraded = false;
+                    asteroids.RemoveAt(i);
+                    isInvincible = true;
+                    invincibilityTimer = 1.0f;
+                }
+                else
+                {
+                    gameOver = true;
+                }
+            }
         }
 
         base.Update(gameTime);
@@ -299,10 +573,10 @@ public class Game1 : Game
     {
         GraphicsDevice.Clear(Color.Black); // Mavi rengi sildik, siyah yaptık (resim yüklenmezse diye)
 
-        float ufoScale = 0.2f;
+
         float asteroidScale = 0.4f;
 
-        _spriteBatch.Begin();
+        _spriteBatch.Begin(transformMatrix: screenTransform);
 
         // 1. ÖNCE ARKA PLAN ÇİZİLİR (YENİ YÖNTEM)
         // Birinci parça: Ana pozisyonda (bgPos) çizilir.
@@ -315,7 +589,34 @@ public class Game1 : Game
         // ... kodun geri kalanı aynı ...
 
         // 2. SONRA OYUNCU VE ENGELLER
-        _spriteBatch.Draw(playerTexture, playerPosition, null, Color.White, 0f, Vector2.Zero, ufoScale, SpriteEffects.None, 0f);
+        // --- ÇİZİM AYARLARI ---
+        float sizeMultiplier = isTiny ? 0.5f : 1.0f; // Çizim için çarpan
+        float finalDrawScale = 0.2f * sizeMultiplier; // Geminin son boyutu
+
+        // --- OYUNCU ÇİZİMİ ---
+        Color shipColor = Color.White;
+
+        // 1. Yanıp Sönme (Kısa süreli ölümsüzlük)
+        if (isInvincible && (invincibilityTimer % 0.1f > 0.05f)) shipColor = Color.Transparent;
+
+        // 2. Hayalet Modu (Yarı Saydam) - Eğer yanıp sönmüyorsa bunu uygula
+        else if (isGhost) shipColor = Color.White * 0.5f;
+
+
+        // Çizim (Küçülme ve Gelişmiş modları korunarak)
+
+
+        if (isUpgraded)
+            _spriteBatch.Draw(advancedTexture, playerPosition, null, shipColor, 0f, Vector2.Zero, finalDrawScale, SpriteEffects.None, 0f);
+        else
+            _spriteBatch.Draw(playerTexture, playerPosition, null, shipColor, 0f, Vector2.Zero, finalDrawScale, SpriteEffects.None, 0f);
+
+        // --- MERMİ ÇİZİMİ ---
+        foreach (Vector2 b in bullets)
+        {
+            // Mermiler de küçülür
+            _spriteBatch.Draw(bulletTexture, b, null, Color.White, 0f, Vector2.Zero, 0.2f * sizeMultiplier, SpriteEffects.None, 0f);
+        }
 
         // Tüm asteroidleri çiz
         foreach (Asteroid ast in asteroids)
@@ -357,6 +658,47 @@ public class Game1 : Game
         {
             // Ortaya "OYUN BITTI" yazalım
             _spriteBatch.DrawString(gameFont, "OYUN BITTI! Tekrar icin R'ye bas", new Vector2(200, 200), Color.Red);
+        }
+
+        // --- UI ve SEÇİM EKRANI (Draw En Altı) ---
+        if (canShoot)
+        {
+            _spriteBatch.DrawString(gameFont, "ATES MODU: " + (int)shootTimer, new Vector2(350, 20), Color.Red);
+        }
+
+        if (isChoosingUpgrade)
+        {
+            // Ekranı karart
+            _spriteBatch.Draw(pixel, new Rectangle(0, 0, 800, 480), Color.Black * 0.8f);
+
+            _spriteBatch.DrawString(gameFont, "ASTRONAUT POWER!", new Vector2(300, 100), Color.Gold);
+            _spriteBatch.DrawString(gameFont, "1 - LASER GUN (20 sn)", new Vector2(200, 150), Color.White);
+            _spriteBatch.DrawString(gameFont, "2 - UFO UPGRADE ", new Vector2(200, 200), Color.White);
+        }
+
+        if (isChoosingCowReward)
+        {
+            _spriteBatch.Draw(pixel, new Rectangle(0, 0, 800, 480), Color.Black * 0.8f);
+            _spriteBatch.DrawString(gameFont, "INEK GUCU!", new Vector2(320, 100), Color.Gold);
+            _spriteBatch.DrawString(gameFont, "1 - SHRINK ", new Vector2(250, 150), Color.White);
+            _spriteBatch.DrawString(gameFont, "2 - MOOOOOOOOO )", new Vector2(250, 200), Color.Gray);
+        }
+
+        // Küçülme süresini ekranda göster
+        if (isTiny)
+        {
+            _spriteBatch.DrawString(gameFont, "MINI MOD: " + (int)tinyTimer, new Vector2(350, 50), Color.Lime);
+        }
+
+        if (hasMooBomb)
+        {
+            // Ekranın tam ortasında üstte yanıp sönen yazı
+            _spriteBatch.DrawString(gameFont, "PRESS M FOR MOOOOO!", new Vector2(250, 50), Color.Orange);
+        }
+
+        if (isGhost)
+        {
+            _spriteBatch.DrawString(gameFont, "GHOST COW MODE: " + (int)ghostTimer, new Vector2(20, 120), Color.White * 0.7f);
         }
 
         _spriteBatch.End();
