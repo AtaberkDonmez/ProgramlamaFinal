@@ -222,7 +222,7 @@ public class Game1 : Game
         {
             // 1. Ekranı temizle
             asteroids.Clear();
-            score += 500; // Temizlik bonusu!
+            score += 5; // Temizlik bonusu!
 
             // 2. Ekranı Salla (0.5 saniye)
             shakeTimer = 0.5f;
@@ -297,33 +297,50 @@ public class Game1 : Game
 
 
         // --- RESTART (YENİDEN BAŞLATMA) SİSTEMİ ---
-        if (gameOver == true)
+        // --- RESTART (YENİDEN BAŞLATMA) SİSTEMİ (GÜNCELLENMİŞ) ---
+        if (gameOver)
         {
             if (Keyboard.GetState().IsKeyDown(Keys.R))
             {
-                // 1. Oyuncuyu Sıfırla
+                // 1. Temel Değişkenleri Sıfırla
                 playerPosition = new Vector2(100, 100);
                 playerVelocity = Vector2.Zero;
-
-                // 2. Puanları Sıfırla
                 score = 0;
-                cowCount = 0;       // İnek sayacını sıfırla
-                astronautCount = 0; // Astronot sayacını sıfırla
-                bgPos = 0;          // Arkaplan pozisyonunu sıfırla
+                scoreTimer = 0;
+                cowCount = 0;
+                astronautCount = 0;
+                bgPos = 0;
                 spawnTimer = 0;
-                canShoot = false;
-                isUpgraded = false;
-                isChoosingUpgrade = false;
-                // Spawn zamanlaycısını sıfırla                asteroidSpawnTimer = 0; // Asteroid spawn zamanlayıcısını sıfırla
-                // 3. EKRANDAKİ TÜM EŞYALARI VE ASTEROİDLERİ SİL (ÖNEMLİ!)
+                asteroidSpawnTimer = 0;
+
+                // 2. Listeleri Temizle
                 collectibles.Clear();
                 asteroids.Clear();
                 bullets.Clear();
 
+                // 3. TÜM ÖZEL GÜÇLERİ VE MODLARI KAPAT (Eksik olanlar bunlardı)
+                isUpgraded = false;         // Gelişmiş UFO
+                isChoosingUpgrade = false;  // Seçim ekranları
+                isChoosingCowReward = false;
+
+                canShoot = false;           // Ateş etme modu
+                shootTimer = 0f;
+
+                isTiny = false;             // Küçülme modu
+                tinyTimer = 0f;
+
+                isInvincible = false;       // Ölümsüzlük
+                invincibilityTimer = 0f;
+
+                hasMooBomb = false;         // Mooo Bombası
+                isGhost = false;            // Hayalet modu
+                ghostTimer = 0f;
+                shakeTimer = 0f;            // Ekran sallanıyorsa durdur
+
                 // 4. Oyunu Başlat
                 gameOver = false;
             }
-            return; // Oyun bittiği için aşağıya inme, burdan dön.
+            return;
         }
 
         scoreTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -539,7 +556,7 @@ public class Game1 : Game
 
                 if (bulletRect.Intersects(obstacleRect))
                 {
-                    asteroids.RemoveAt(i); bullets.RemoveAt(j); score += 50; isHit = true; break;
+                    asteroids.RemoveAt(i); bullets.RemoveAt(j); score += 5; isHit = true; break;
                 }
             }
             if (isHit) continue;
