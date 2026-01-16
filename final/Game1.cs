@@ -63,6 +63,9 @@ public class Game1 : Game
 
     float scoreTimer = 0f;
     float asteroidSpawnTimer = 0f;
+
+    bool isMagnet = false;
+    float magnetTimer = 0f;
     Vector2 playerPosition;
     Vector2 playerVelocity;
 
@@ -211,6 +214,26 @@ public class Game1 : Game
                 isInvincible = true;
                 invincibilityTimer = 1.0f;
             }
+
+            else if (isChoosingCowReward)
+            {
+
+
+
+
+                if (kstateSelect.IsKeyDown(Keys.D3) || kstateSelect.IsKeyDown(Keys.NumPad3))
+                {
+                    isMagnet = true;
+                    magnetTimer = 20f;
+
+                    cowCount -= 5;
+                    isChoosingCowReward = false;
+
+                    isInvincible = true; invincibilityTimer = 1.0f;
+                }
+            }
+
+
             return;
         }
 
@@ -235,7 +258,7 @@ public class Game1 : Game
 
                 canShoot = true;
                 shootTimer = 20f;
-                astronautCount -= 5;
+                astronautCount -= 10;
                 isChoosingUpgrade = false;
 
                 isInvincible = true;
@@ -245,7 +268,7 @@ public class Game1 : Game
             {
 
                 isUpgraded = true;
-                astronautCount -= 5;
+                astronautCount -= 10;
                 isChoosingUpgrade = false;
                 isInvincible = true;
                 invincibilityTimer = 1.0f;
@@ -254,7 +277,7 @@ public class Game1 : Game
         }
 
 
-        if (astronautCount >= 5 && !isChoosingUpgrade && !canShoot && !isUpgraded)
+        if (astronautCount >= 10 && !isChoosingUpgrade && !canShoot && !isUpgraded)
         {
             isChoosingUpgrade = true;
         }
@@ -370,6 +393,8 @@ public class Game1 : Game
                 bgPos = 0;
                 spawnTimer = 0;
                 asteroidSpawnTimer = 0;
+                isMagnet = false;
+                magnetTimer = 0f;
 
 
                 collectibles.Clear();
@@ -542,6 +567,15 @@ public class Game1 : Game
 
             item.Position.X -= item.Speed;
 
+            if (isMagnet && item.Type == ItemType.Astronaut)
+            {
+                Vector2 direction = playerPosition - item.Position;
+
+                if (direction != Vector2.Zero) direction.Normalize();
+
+                item.Position += direction * 7f;
+            }
+
 
             item.Rotation += 0.05f;
 
@@ -572,6 +606,12 @@ public class Game1 : Game
             {
                 collectibles.RemoveAt(i);
             }
+        }
+
+        if (isMagnet)
+        {
+            magnetTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (magnetTimer <= 0) isMagnet = false;
         }
 
 
@@ -625,6 +665,8 @@ public class Game1 : Game
                 }
             }
             if (isHit) continue;
+
+
 
 
             if (shipRect.Intersects(obstacleRect))
@@ -770,6 +812,12 @@ public class Game1 : Game
             _spriteBatch.DrawString(gameFont, "COW POWER!", new Vector2(320, 100), Color.Gold);
             _spriteBatch.DrawString(gameFont, "1 - SHRINK ", new Vector2(250, 150), Color.White);
             _spriteBatch.DrawString(gameFont, "2 - MOOOOOOOOO ", new Vector2(250, 200), Color.White);
+            _spriteBatch.DrawString(gameFont, "3 - MAGNETIC PULL(astronauts) ", new Vector2(250, 250), Color.White);
+        }
+
+        if (isMagnet)
+        {
+            _spriteBatch.DrawString(gameFont, "MAGNET MODE: " + (int)magnetTimer, new Vector2(350, 80), Color.LightBlue);
         }
 
 
