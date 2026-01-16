@@ -631,6 +631,9 @@ public class Game1 : Game
             {
                 if (isInvincible || isGhost) continue;
 
+                canShoot = false;
+                shootTimer = 0f;
+
                 if (isUpgraded)
                 {
 
