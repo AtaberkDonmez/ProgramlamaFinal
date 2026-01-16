@@ -6,8 +6,13 @@
   <SourceFiles>
     <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/asteroid.png</File>
     <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/astronaut.png</File>
+    <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/collect.mp3</File>
     <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/cow.png</File>
+    <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/crash.mp3</File>
+    <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/explosion.mp3</File>
+    <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/laser.mp3</File>
     <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/laserbullet.png</File>
+    <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/moo.mp3</File>
     <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/music.mp3</File>
     <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/Score.spritefont</File>
     <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/space.png</File>
@@ -15,6 +20,11 @@
     <File>c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/ufoupgrade.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

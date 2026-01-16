@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
+using Microsoft.Xna.Framework.Audio;
 
 namespace final;
 
@@ -22,6 +23,9 @@ public class Game1 : Game
     bool isUpgraded = false;
 
     bool hasMooBomb = false;
+
+    bool isMooSequenceActive = false;
+    float mooDelayTimer = 0f;
 
 
     bool isGhost = false;
@@ -82,6 +86,12 @@ public class Game1 : Game
 
     Song gameMusic;
 
+    SoundEffect laserSfx;
+    SoundEffect collectSfx;
+    SoundEffect explosionSfx;
+    SoundEffect crashSfx;
+    SoundEffect mooSfx;
+
 
 
 
@@ -125,6 +135,11 @@ public class Game1 : Game
 
         advancedTexture = Content.Load<Texture2D>("ufoupgrade");
         bulletTexture = Content.Load<Texture2D>("laserbullet");
+        laserSfx = Content.Load<SoundEffect>("laser");
+        collectSfx = Content.Load<SoundEffect>("collect");
+        explosionSfx = Content.Load<SoundEffect>("explosion");
+        crashSfx = Content.Load<SoundEffect>("crash");
+        mooSfx = Content.Load<SoundEffect>("moo");
 
 
         pixel = new Texture2D(GraphicsDevice, 1, 1);
@@ -247,20 +262,35 @@ public class Game1 : Game
 
         if (hasMooBomb && Keyboard.GetState().IsKeyDown(Keys.M))
         {
-
-            asteroids.Clear();
-            score += 5;
-
-
-            shakeTimer = 0.5f;
-
-
-            isGhost = true;
-            ghostTimer = 10f;
-
+            mooSfx.Play();
 
             hasMooBomb = false;
+
+            isMooSequenceActive = true;
+
+            mooDelayTimer = 1f;
         }
+
+        if (isMooSequenceActive)
+        {
+            mooDelayTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+            if (mooDelayTimer <= 0)
+            {
+                asteroids.Clear();
+                score += 50;
+
+                shakeTimer = 1f;
+
+                isGhost = true;
+                ghostTimer = 10f;
+
+                isMooSequenceActive = false;
+            }
+        }
+
+
+
 
 
 
@@ -297,6 +327,7 @@ public class Game1 : Game
             {
                 bullets.Add(new Vector2(playerPosition.X + 50, playerPosition.Y + 20));
                 fireCooldown = fireRate;
+                laserSfx.Play(0.6f, 0.0f, 0.0f);
             }
         }
 
@@ -533,6 +564,7 @@ public class Game1 : Game
             {
                 if (item.Type == ItemType.Cow) cowCount++;
                 else astronautCount++;
+                collectSfx.Play();
 
                 collectibles.RemoveAt(i);
             }
@@ -586,7 +618,10 @@ public class Game1 : Game
 
                 if (bulletRect.Intersects(obstacleRect))
                 {
-                    asteroids.RemoveAt(i); bullets.RemoveAt(j); score += 5; isHit = true; break;
+                    asteroids.RemoveAt(i); bullets.RemoveAt(j);
+                    score += 10;
+                    explosionSfx.Play();
+                    isHit = true; break;
                 }
             }
             if (isHit) continue;
@@ -607,6 +642,7 @@ public class Game1 : Game
                 else
                 {
                     gameOver = true;
+                    crashSfx.Play();
                 }
             }
         }
@@ -730,7 +766,7 @@ public class Game1 : Game
             _spriteBatch.Draw(pixel, new Rectangle(0, 0, 800, 480), Color.Black * 0.8f);
             _spriteBatch.DrawString(gameFont, "COW POWER!", new Vector2(320, 100), Color.Gold);
             _spriteBatch.DrawString(gameFont, "1 - SHRINK ", new Vector2(250, 150), Color.White);
-            _spriteBatch.DrawString(gameFont, "2 - MOOOOOOOOO )", new Vector2(250, 200), Color.Gray);
+            _spriteBatch.DrawString(gameFont, "2 - MOOOOOOOOO ", new Vector2(250, 200), Color.White);
         }
 
 

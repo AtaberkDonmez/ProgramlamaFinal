@@ -36,3 +36,8 @@ C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\
 C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\ufoupgrade.xnb
 C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\music.wma
 C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\music.xnb
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\collect.xnb
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\crash.xnb
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\explosion.xnb
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\laser.xnb
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\moo.xnb
