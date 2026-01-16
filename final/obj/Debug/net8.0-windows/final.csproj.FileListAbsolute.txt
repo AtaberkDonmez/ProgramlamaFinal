@@ -34,3 +34,5 @@ C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\
 C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\cow.xnb
 C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\laserbullet.xnb
 C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\ufoupgrade.xnb
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\music.wma
+C:\Users\erens\Desktop\Create With Code\Final1at\final\bin\Debug\net8.0-windows\Content\music.xnb

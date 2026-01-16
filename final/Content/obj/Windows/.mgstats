@@ -1,3 +1,2 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
-"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/laserbullet.png","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/laserbullet.xnb","TextureProcessor","Texture2DContent",16554,202585,0,0776035
-"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/ufoupgrade.png","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/ufoupgrade.xnb","TextureProcessor","Texture2DContent",147872,997141,0,0251951
+"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/music.mp3","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/music.xnb","SongProcessor","SongContent",2757357,123,1,554826
