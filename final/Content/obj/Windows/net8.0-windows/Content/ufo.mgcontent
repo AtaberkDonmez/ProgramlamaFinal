@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/ufo.png</SourceFile>
-  <SourceTime>2026-01-08T15:02:49.0071767+03:00</SourceTime>
-  <DestFile>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/Content/ufo.xnb</DestFile>
-  <DestTime>2026-01-08T15:05:03.535898+03:00</DestTime>
+  <SourceFile>C:/Users/Ataberk/Desktop/Final1at/final/Content/ufo.png</SourceFile>
+  <SourceTime>2026-01-18T22:04:48.6492658+03:00</SourceTime>
+  <DestFile>C:/Users/Ataberk/Desktop/Final1at/final/Content/bin/Windows/Content/ufo.xnb</DestFile>
+  <DestTime>2026-01-18T22:20:51.0999274+03:00</DestTime>
   <Importer>TextureImporter</Importer>
-  <ImporterTime>2025-06-02T13:31:02+03:00</ImporterTime>
+  <ImporterTime>2025-10-20T17:25:32+03:00</ImporterTime>
   <Processor>TextureProcessor</Processor>
-  <ProcessorTime>2025-06-02T13:31:02+03:00</ProcessorTime>
+  <ProcessorTime>2025-10-20T17:25:32+03:00</ProcessorTime>
   <Parameters>
     <Key>ColorKeyColor</Key>
     <Value>255,0,255,255</Value>

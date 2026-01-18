@@ -13,6 +13,9 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin ../../../../../Downloads/finalatabpngler/uzayfontu.ttf
+/copy:../../../../../Downloads/finalatabpngler/uzayfontu.ttf;uzayfontu.ttf
+
 #begin asteroid.png
 /importer:TextureImporter
 /processor:TextureProcessor

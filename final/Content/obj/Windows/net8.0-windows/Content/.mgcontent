@@ -4,20 +4,20 @@
   <Platform>Windows</Platform>
   <Config />
   <SourceFiles>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/asteroid.png</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/astronaut.png</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/collect.mp3</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/cow.png</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/crash.mp3</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/explosion.mp3</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/laser.mp3</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/laserbullet.png</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/moo.mp3</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/music.mp3</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/Score.spritefont</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/space.png</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/ufo.png</File>
-    <File>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/ufoupgrade.png</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/asteroid.png</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/astronaut.png</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/collect.mp3</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/cow.png</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/crash.mp3</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/explosion.mp3</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/laser.mp3</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/laserbullet.png</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/moo.mp3</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/music.mp3</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/Score.spritefont</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/space.png</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/ufo.png</File>
+    <File>C:/Users/Ataberk/Desktop/Final1at/final/Content/ufoupgrade.png</File>
   </SourceFiles>
   <DestFiles>
     <File xsi:nil="true" />

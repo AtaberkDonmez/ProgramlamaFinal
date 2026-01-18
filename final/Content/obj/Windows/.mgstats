@@ -1,6 +1,2 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
-"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/collect.mp3","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/collect.xnb","SoundEffectProcessor","SoundEffectContent",2316,20841,0,1785839
-"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/crash.mp3","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/crash.xnb","SoundEffectProcessor","SoundEffectContent",67709,373353,0,1319557
-"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/explosion.mp3","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/explosion.xnb","SoundEffectProcessor","SoundEffectContent",15046,41577,0,1074322
-"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/laser.mp3","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/laser.xnb","SoundEffectProcessor","SoundEffectContent",52662,290409,0,1252712
-"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/moo.mp3","c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/moo.xnb","SoundEffectProcessor","SoundEffectContent",74396,410217,0,125884
+"c:/Users/erens/Desktop/Create With Code/Final1at/final/Content/../../../../../Downloads/finalatabpngler/uzayfontu.ttf","c:\Users\erens\Desktop\Create With Code\Final1at\final\Content\bin\Windows\uzayfontu.ttf","CopyItem","File",14488,14488,0,0078428

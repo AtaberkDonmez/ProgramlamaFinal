@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/music.mp3</SourceFile>
-  <SourceTime>2026-01-16T21:12:27.0516941+03:00</SourceTime>
-  <DestFile>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/Content/music.xnb</DestFile>
-  <DestTime>2026-01-16T21:21:15.8652133+03:00</DestTime>
+  <SourceFile>C:/Users/Ataberk/Desktop/Final1at/final/Content/music.mp3</SourceFile>
+  <SourceTime>2026-01-18T22:04:48.6353193+03:00</SourceTime>
+  <DestFile>C:/Users/Ataberk/Desktop/Final1at/final/Content/bin/Windows/Content/music.xnb</DestFile>
+  <DestTime>2026-01-18T22:20:50.9904051+03:00</DestTime>
   <Importer>Mp3Importer</Importer>
-  <ImporterTime>2025-06-02T13:31:02+03:00</ImporterTime>
+  <ImporterTime>2025-10-20T17:25:32+03:00</ImporterTime>
   <Processor>SongProcessor</Processor>
-  <ProcessorTime>2025-06-02T13:31:02+03:00</ProcessorTime>
+  <ProcessorTime>2025-10-20T17:25:32+03:00</ProcessorTime>
   <Parameters>
     <Key>Quality</Key>
     <Value>Best</Value>
@@ -15,6 +15,6 @@
   <Dependencies />
   <BuildAsset />
   <BuildOutput>
-    <string>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/Content/music.wma</string>
+    <string>C:/Users/Ataberk/Desktop/Final1at/final/Content/bin/Windows/Content/music.wma</string>
   </BuildOutput>
 </PipelineBuildEvent>

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\erens\\Desktop\\Create With Code\\Final1at\\final\\final.csproj": {}
+    "C:\\Users\\Ataberk\\Desktop\\Final1at\\final\\final.csproj": {}
   },
   "projects": {
-    "C:\\Users\\erens\\Desktop\\Create With Code\\Final1at\\final\\final.csproj": {
+    "C:\\Users\\Ataberk\\Desktop\\Final1at\\final\\final.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\erens\\Desktop\\Create With Code\\Final1at\\final\\final.csproj",
+        "projectUniqueName": "C:\\Users\\Ataberk\\Desktop\\Final1at\\final\\final.csproj",
         "projectName": "final",
-        "projectPath": "C:\\Users\\erens\\Desktop\\Create With Code\\Final1at\\final\\final.csproj",
-        "packagesPath": "C:\\Users\\erens\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\erens\\Desktop\\Create With Code\\Final1at\\final\\obj\\",
+        "projectPath": "C:\\Users\\Ataberk\\Desktop\\Final1at\\final\\final.csproj",
+        "packagesPath": "C:\\Users\\Ataberk\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Ataberk\\Desktop\\Final1at\\final\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\erens\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Ataberk\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0-windows"

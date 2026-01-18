@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/laserbullet.png</SourceFile>
-  <SourceTime>2026-01-12T14:00:51.2515477+03:00</SourceTime>
-  <DestFile>C:/Users/erens/Desktop/Create With Code/Final1at/final/Content/bin/Windows/Content/laserbullet.xnb</DestFile>
-  <DestTime>2026-01-12T14:38:48.5238949+03:00</DestTime>
+  <SourceFile>C:/Users/Ataberk/Desktop/Final1at/final/Content/laserbullet.png</SourceFile>
+  <SourceTime>2026-01-18T22:04:48.598066+03:00</SourceTime>
+  <DestFile>C:/Users/Ataberk/Desktop/Final1at/final/Content/bin/Windows/Content/laserbullet.xnb</DestFile>
+  <DestTime>2026-01-18T22:20:50.2544789+03:00</DestTime>
   <Importer>TextureImporter</Importer>
-  <ImporterTime>2025-06-02T13:31:02+03:00</ImporterTime>
+  <ImporterTime>2025-10-20T17:25:32+03:00</ImporterTime>
   <Processor>TextureProcessor</Processor>
-  <ProcessorTime>2025-06-02T13:31:02+03:00</ProcessorTime>
+  <ProcessorTime>2025-10-20T17:25:32+03:00</ProcessorTime>
   <Parameters>
     <Key>ColorKeyColor</Key>
     <Value>255,0,255,255</Value>
